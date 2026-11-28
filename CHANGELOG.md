@@ -3,7 +3,7 @@
 All notable changes to bad-agent-kit are documented here, in Pi changelog
 format (version headings match `package.json`).
 
-## [Unreleased]
+## [0.4.0] - 2026-11-28
 
 ### Fixed
 
