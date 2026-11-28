@@ -1,4 +1,4 @@
-# 🦇 BAK — bad-agent-kit
+# BAK — bad-agent-kit
 
 > The skill router that keeps your agent from shipping the bad one. A curated
 > skills marketplace + workflow orchestrator. **Compose, never own.**
@@ -9,12 +9,13 @@
 [![CI](https://github.com/aniqaqill/bad-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/aniqaqill/bad-agent-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## What is it
+## What it is
 
 - **Marketplace** — pins and composes battle-tested upstream skills
   (mattpocock, pstack). Never vendors them.
-- **Orchestrator** — the `bak` router drives plan → implement → review → mr
-  through a self-contained builtin lane. Works with zero external suites.
+- **Orchestrator** — the `bak` router drives
+  orient → plan → implement → review → mr through a self-contained builtin
+  lane. Works with zero external suites.
 
 ## Install
 
@@ -23,11 +24,9 @@
 pi install npm:bad-agent-kit
 
 # Cursor / Claude Code / Codex (skills.sh) — the 5 builtin skills
-npx skills@latest add aniqaqill/bad-agent-kit -g --skill bak --agent cursor -y
-npx skills@latest add aniqaqill/bad-agent-kit -g --skill go-plan --agent cursor -y
-npx skills@latest add aniqaqill/bad-agent-kit -g --skill go-tdd --agent cursor -y
-npx skills@latest add aniqaqill/bad-agent-kit -g --skill go-review --agent cursor -y
-npx skills@latest add aniqaqill/bad-agent-kit -g --skill babysit --agent cursor -y
+for s in bak go-plan go-tdd go-review babysit; do
+  npx skills@latest add aniqaqill/bad-agent-kit -g --skill "$s" --agent cursor -y
+done
 
 # optional providers (opt-in)
 bash scripts/bootstrap.sh cursor --providers mattpocock
@@ -108,10 +107,11 @@ Two ways to connect pstack:
 
 1. **Plugin channel (canonical)** — `/add-plugin pstack` (Cursor) or
    `/plugin install pstack@cursor-plugins`.
-2. **Manual clone (fallback, never canonical)** — `git clone cursor/plugins`
-   to a pinned location and record the root. No npx.
+2. **Manual clone (fallback, never canonical)** —
+   `git clone https://github.com/cursor/plugins` to a pinned location and
+   record the root. No npx.
 
-Full spec: `adapters/pstack.md`.
+Full spec: [adapters/pstack.md](adapters/pstack.md).
 
 ## Feedback
 
