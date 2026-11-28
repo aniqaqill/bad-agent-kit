@@ -5,5 +5,5 @@
 # (detected-at + version + status) — advisory only, never committed, never truth.
 
 mattpocock      github:mattpocock/skills              4ae2317   skills.sh  true      intake,spec,tickets,implement,review,handoff,plan,docs,diagnose   2026-11-09
-pstack          github:cursor/plugins                 0.15.36   plugin     true      plan,implement,review,docs                                       2026-11-09
+pstack          github:cursor/plugins                 0.15.48   plugin     true      plan,implement,review,docs                                       2026-11-28
 builtin         local:skills                          —         builtin    false     route,plan-go,implement-go,review-go,mr                            —
