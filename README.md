@@ -6,6 +6,7 @@
 > Never mutate on inspect. Never publish without authority.
 
 [![npm version](https://img.shields.io/npm/v/bad-agent-kit?color=cb3837&logo=npm)](https://www.npmjs.com/package/bad-agent-kit)
+[![CI](https://github.com/aniqaqill/bad-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/aniqaqill/bad-agent-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## What is it
@@ -111,6 +112,12 @@ Two ways to connect pstack:
    to a pinned location and record the root. No npx.
 
 Full spec: `adapters/pstack.md`.
+
+## Feedback
+
+Installing from npm? Tell me what's working and what's not — bug reports,
+skill ideas, and install friction all count:
+[open an issue](https://github.com/aniqaqill/bad-agent-kit/issues/new/choose).
 
 ## License
 
