@@ -3,6 +3,18 @@
 All notable changes to bad-agent-kit are documented here, in Pi changelog
 format (version headings match `package.json`).
 
+## [Unreleased]
+
+### Added
+
+- GitHub Discussions enabled, seeded with a usage-feedback thread; README
+  Feedback section now points there (issues for defects, discussions for
+  stories), plus an explicit star ask — stars are the only identity-bearing
+  usage signal; npm download counts are mostly CDN/mirror sync
+- `scripts/npm-stats.sh`: deterministic usage stats (npm downloads + top days,
+  GitHub traffic/cloners/referrers, repo signals, registry version drift) in
+  one table
+
 ## [0.4.0] - 2026-11-28
 
 ### Fixed

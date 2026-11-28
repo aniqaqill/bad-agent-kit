@@ -115,9 +115,15 @@ Full spec: [adapters/pstack.md](adapters/pstack.md).
 
 ## Feedback
 
-Installing from npm? Tell me what's working and what's not — bug reports,
-skill ideas, and install friction all count:
-[open an issue](https://github.com/aniqaqill/bad-agent-kit/issues/new/choose).
+Installing from npm? Tell me what's working and what's not — usage stories,
+bug reports, skill ideas, and install friction all count:
+[GitHub Discussions](https://github.com/aniqaqill/bad-agent-kit/discussions/1)
+is the right place for stories and ideas; the
+[issue tracker](https://github.com/aniqaqill/bad-agent-kit/issues/new/choose)
+for defects.
+
+Using it and liking it? **Star the repo** — stars are the only usage metric
+visible from this side; npm download counts are mostly CDN and mirror sync.
 
 ## License
 
