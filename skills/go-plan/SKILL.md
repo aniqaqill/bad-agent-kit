@@ -1,6 +1,6 @@
 ---
 name: go-plan
-description: Plan a Go feature or change. Runs the complete Go frontier interview (goroutine ownership, channel-vs-mutex, leak prevention, error strategy, test seams) and synthesizes an accepted spec — self-contained, no external suite required. Use when planning Go work under your workspace before any Go implementation, or when Go triggers appear (race, goroutine, channel, mutex, deadlock, leak).
+description: Plan a Go feature or change. Runs the complete Go frontier interview (goroutine ownership, channel-vs-mutex, leak prevention, error strategy, test seams) and synthesizes an accepted spec — self-contained, no external suite required. Use when planning Go work in any Go repo before any Go implementation, or when Go triggers appear (race, goroutine, channel, mutex, deadlock, leak).
 ---
 
 # go-plan
@@ -24,7 +24,7 @@ Human gate is ON for every concurrency-relevant decision; opt-in elsewhere.
 Fact-finding runs with fresh-context sub-agents hunting goroutine spawn sites,
 channel closers, and -race CI wiring.
 
-## Grill rule (from pstack)
+## Grill rule
 
 A finding survives only when a run proves it. Every grill question carries the
 sensor that would prove its answer. Never hand the human a check you could
@@ -44,11 +44,6 @@ implementation starts.
 
 ## Lens → sensor quick map
 
-| Concern | Proving sensor |
-|---|---|
-| data races / ownership | `go test -race` (fires only on executed paths) |
-| goroutine leaks | `goleak.VerifyNone`, pprof goroutine profile |
-| sync-primitive copying | `go vet -copylocks` |
-| error handling | `errcheck`, `errorlint`, `wrapcheck` |
-| cancellation | ctx in every blocking `select` |
-| end-to-end outcome | real binary against the real artifact (required) |
+The concern → proving-sensor mappings live in
+[../go-tdd/references/GO_RULES.md](../go-tdd/references/GO_RULES.md) — read
+it; do not restate it here.

@@ -31,14 +31,10 @@ locally. The TDD contract block (T1-T5) is part of it.
 
 ## Fail-fast sensor chain (run at every phase exit)
 
-1. `gofmt -l .` — zero output
-2. `go vet ./...` — zero findings (copylocks, atomic, loopclosure, lostcancel)
-3. `golangci-lint run` — zero findings (config: assets/.golangci.yml)
-4. `govulncheck ./...` — no known vulnerabilities
-5. `go test -race ./...` — green; `goleak` on any package that starts goroutines
-
-A missing binary is not a free pass — install it or use the documented
-degraded-mode fallback in [toolchain-setup.md](references/toolchain-setup.md).
+Run the HARD gate rules 1–5 from
+[GO_RULES.md](references/GO_RULES.md) — never restated here. A missing binary
+is not a free pass — install it or use the documented degraded-mode fallback
+in [toolchain-setup.md](references/toolchain-setup.md).
 
 ## End-to-end outcome tests (required)
 
@@ -47,7 +43,7 @@ the real binary against the real artifact where feasible. The expected outcome
 is an acceptance condition, and acceptance conditions must be tested, not
 assumed.
 
-## Perf discipline (pstack)
+## Perf discipline
 
 Optimize only on a pprof-identified hot path. Every perf change ships
 `benchstat` before/after (ns/op, B/op, allocs/op) with a package-level anchor

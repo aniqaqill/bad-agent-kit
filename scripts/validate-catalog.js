@@ -48,6 +48,37 @@ const goSkills = ['go-plan', 'go-tdd', 'go-review'];
 const fenceViolation = upstreamSkills.filter((e) => goSkills.includes(e.skill));
 const missingLocal = goSkills.filter((s) => !localSkills.includes(s));
 
+// Roles cross-check: every role a provider uses in upstream-sources.txt must
+// be declared in that provider's providers.toml role list.
+const tomlRoles = {};
+providersToml
+  .split('\n')
+  .map((l) => l.trim())
+  .filter((l) => l && !l.startsWith('#'))
+  .forEach((l) => {
+    const f = l.split(/\s+/);
+    tomlRoles[f[0]] = (f[5] || '').split(',').map((r) => r.trim());
+  });
+const manifestRoles = manifestLines
+  .filter((l) => !l.startsWith('local:'))
+  .map((l) => {
+    const [provider, , , , roles] = l.split(/\s*\|\s*/).map((s) => (s || '').trim());
+    return { provider, roles: roles.split(',').map((r) => r.trim()) };
+  });
+const undeclaredRoles = [];
+for (const { provider, roles } of manifestRoles) {
+  for (const r of roles) {
+    if (tomlRoles[provider] && !tomlRoles[provider].includes(r)) {
+      undeclaredRoles.push(`${provider}:${r}`);
+    }
+  }
+}
+
+// Version consistency: .claude-plugin/plugin.json must match package.json.
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const plugin = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin', 'plugin.json'), 'utf8'));
+const versionDrift = pkg.version !== plugin.version;
+
 let failed = false;
 if (missing.length) {
   console.error('Catalog drift: upstream pins missing from docs/catalog.md:', missing.map((e) => e.skill).join(', '));
@@ -67,6 +98,14 @@ if (fenceViolation.length) {
 }
 if (missingLocal.length) {
   console.error('GO FENCE VIOLATION: missing local: declaration for', missingLocal.join(', '));
+  failed = true;
+}
+if (undeclaredRoles.length) {
+  console.error('ROLE DRIFT: roles used in upstream-sources.txt but not declared in providers.toml:', undeclaredRoles.join(', '));
+  failed = true;
+}
+if (versionDrift) {
+  console.error(`VERSION DRIFT: .claude-plugin/plugin.json (${plugin.version}) != package.json (${pkg.version})`);
   failed = true;
 }
 

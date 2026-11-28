@@ -19,6 +19,7 @@ only when pinned AND detected; absence degrades with a one-line skip note.
    per mr-loop.md. Exit: merged / closed / merge-ready / retries-exhausted /
    human-needed — reported with evidence.
 
-**Sensors throughout**: prehook.sh before material changes, posthook.sh after,
-prepush.sh only immediately before a user-authorized push. Re-read tracker
-state and re-run sensors before every merge claim.
+**Sensors throughout**: the repo's own lint/typecheck/test commands before and
+after material changes; the repo's full local gate immediately before a
+user-authorized push. Re-read tracker state and re-run sensors before every
+merge claim.

@@ -1,11 +1,11 @@
 # BAK Glossary
 
 - **BAK** — Bad-Agent Kit. The acronym is the joke: the router + marketplace + orchestrator that keeps you from shipping one.
-- **bad-agent-kit** — the package/repo name; BAK for short. 🦇 batman is theming only.
+- **bad-agent-kit** — the package/repo name; BAK for short. Batman is theming only, never the name.
 - **bak** — the router skill itself (`skills/bak/SKILL.md`). Pure dispatch.
 - **Provider** — an optional pinned suite of skills: mattpocock/skills, pstack. Runs only with two-step proof.
 - **Adapter** — a data-only file (`adapters/*.md`) mapping a provider's skills to BAK phase contracts. No router logic.
-- **Contract** — a workflow phase interface: trigger, inputs, exit gate, sensors. The four: plan / implement / review / mr.
+- **Contract** — a workflow phase interface: trigger, inputs, exit gate, sensors. The four contracted phases: plan / implement / review / mr (orient precedes them as a read-only router step, uncontracted).
 - **Go fence** — absolute routing invariant: `go.mod` ⇒ go-plan/go-tdd/go-review only; providers never serve the Go lane.
 - **Degradation lane** — absent optional provider ⇒ builtin fallback + one-line skip note. Never a quality cliff.
 - **Two-step proof** — a provider is live only when pinned (providers.toml) AND resolved on disk.

@@ -12,9 +12,9 @@ No provider mr skill exists — babysit is always builtin.
 
 Read [../bak/references/mr-loop.md](../bak/references/mr-loop.md) and follow it:
 
-1. Declare the mode first: `check` (report status once) | `drive` (work to
-   merge) | `threads-only` (address review threads only) | `background`
-   (watch + report).
+1. Declare the mode first: `check` (report status once) | `drive` (work
+   toward merge; merging still requires explicit authority) | `threads-only`
+   (address review threads only) | `background` (watch + report).
 2. One owner per PR; work the lowest unmerged PR on the merge frontier.
 3. Priority: conflicts → review threads → CI.
 4. CI classification before retrigger: flake = one retry, identical second

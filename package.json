@@ -29,8 +29,10 @@
     "adapters",
     "manifest",
     "scripts",
+    ".claude-plugin",
     "README.md",
     "GLOSSARY.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "pi": {

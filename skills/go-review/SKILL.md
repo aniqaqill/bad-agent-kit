@@ -1,12 +1,13 @@
 ---
 name: go-review
-description: Review Go changes on two axes — standards (GO_RULES.md, Effective Go, SOLID-Go, security best practices, goperf lenses) and spec. Self-contained two-axis review; optional adversarial pass via pstack:interrogate when detected. Use when reviewing Go changes before merge.
+description: Review Go changes on two axes — standards (GO_RULES.md, Effective Go, SOLID-Go, security best practices, goperf lenses) and spec; runs the shared review pipeline owned by the bak router skill. Optional adversarial pass via pstack:interrogate when detected. Use when reviewing Go changes before merge.
 ---
 
 # go-review
 
-Self-contained Go review phase — no external suite required. Runs the review
-pipeline from [../bak/references/review-pipeline.md](../bak/references/review-pipeline.md)
+Go review phase — no external provider suite required; runs the shared
+review pipeline from
+[../bak/references/review-pipeline.md](../bak/references/review-pipeline.md)
 with the Go standards sources below.
 
 ## Inline two-axis review
@@ -37,6 +38,5 @@ keep only findings a run proves. Otherwise record a one-line skip note.
 
 ## Rules rot
 
-At review close: any rule in GO_RULES.md whose sensor never ran in this change
-gets deleted. A rule with no sensor is advice; a rule whose sensor never fires
-is rot.
+At review close, apply the Upkeep rule in GO_RULES.md — do not restate it
+here.

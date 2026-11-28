@@ -6,46 +6,46 @@
 # for provider-level pins (repo, ref, channel, roles).
 
 # --- provider: mattpocock — optional ---
-mattpocock | github:mattpocock/skills | skills/engineering/triage | skills.sh | intake | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/to-spec | skills.sh | spec | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/to-tickets | skills.sh | tickets | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/tdd | skills.sh | implement | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/code-review | skills.sh | review | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/productivity/handoff | skills.sh | handoff | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/productivity/grilling | skills.sh | plan | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/wayfinder | skills.sh | plan | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/setup-matt-pocock-skills | skills.sh | setup | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/research | skills.sh | docs | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/codebase-design | skills.sh | plan | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/diagnosing-bugs | skills.sh | diagnose | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/domain-modeling | skills.sh | docs | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/improve-codebase-architecture | skills.sh | plan | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/prototype | skills.sh | plan | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/grill-with-docs | skills.sh | plan | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/implement | skills.sh | implement | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/engineering/implement-spec | skills.sh | implement | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/misc/migrate-to-shoehorn | skills.sh | implement | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/misc/scaffold-exercises | skills.sh | docs | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/productivity/grill-me | skills.sh | plan | optional | 2026-11-09
-mattpocock | github:mattpocock/skills | skills/productivity/teach | skills.sh | docs | optional | 2026-11-09
+mattpocock | github:mattpocock/skills | skills/engineering/triage | skills.sh | intake | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/to-spec | skills.sh | spec | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/to-tickets | skills.sh | tickets | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/tdd | skills.sh | implement | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/code-review | skills.sh | review | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/productivity/handoff | skills.sh | handoff | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/productivity/grilling | skills.sh | plan | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/wayfinder | skills.sh | plan | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/setup-matt-pocock-skills | skills.sh | setup | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/research | skills.sh | docs | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/codebase-design | skills.sh | plan | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/diagnosing-bugs | skills.sh | diagnose | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/domain-modeling | skills.sh | docs | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/improve-codebase-architecture | skills.sh | plan | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/prototype | skills.sh | plan | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/grill-with-docs | skills.sh | plan | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/implement | skills.sh | implement | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/engineering/implement-spec | skills.sh | implement | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/misc/migrate-to-shoehorn | skills.sh | implement | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/misc/scaffold-exercises | skills.sh | docs | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/productivity/grill-me | skills.sh | plan | optional | 2026-11-28
+mattpocock | github:mattpocock/skills | skills/productivity/teach | skills.sh | docs | optional | 2026-11-28
 
 # --- provider: pstack — optional, plugin-channel only ---
-pstack | github:cursor/plugins | pstack/skills/poteto-mode | plugin | plan | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/tdd | plugin | implement | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/interrogate | plugin | review | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/technical-writing | plugin | docs | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/unslop | plugin | docs | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/recall | plugin | docs | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/ketchup | plugin | docs | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/setup-pstack | plugin | setup | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/principle-separate-before-serializing-shared-state | plugin | plan | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/principle-prove-it-works | plugin | review | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/principle-model-the-domain | plugin | plan | optional | 2026-11-09
-pstack | github:cursor/plugins | pstack/skills/principle-test-behavior-not-implementation | plugin | implement | optional | 2026-11-09
+pstack | github:cursor/plugins | pstack/skills/poteto-mode | plugin | plan | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/tdd | plugin | implement | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/interrogate | plugin | review | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/technical-writing | plugin | docs | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/unslop | plugin | docs | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/recall | plugin | docs | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/ketchup | plugin | docs | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/setup-pstack | plugin | setup | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/principle-separate-before-serializing-shared-state | plugin | plan | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/principle-prove-it-works | plugin | review | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/principle-model-the-domain | plugin | plan | optional | 2026-11-28
+pstack | github:cursor/plugins | pstack/skills/principle-test-behavior-not-implementation | plugin | implement | optional | 2026-11-28
 
 # --- builtin, owned by BAK — required ---
-local:bak | skills/bak/SKILL.md | builtin | route | required | 2026-11-09
-local:go-plan | skills/go-plan/SKILL.md | builtin | plan-go | required | 2026-11-09
-local:go-tdd | skills/go-tdd/SKILL.md | builtin | implement-go | required | 2026-11-09
-local:go-review | skills/go-review/SKILL.md | builtin | review-go | required | 2026-11-09
-local:babysit | skills/babysit/SKILL.md | builtin | mr | required | 2026-11-09
+local:bak | skills/bak/SKILL.md | builtin | route | required | 2026-11-28
+local:go-plan | skills/go-plan/SKILL.md | builtin | plan-go | required | 2026-11-28
+local:go-tdd | skills/go-tdd/SKILL.md | builtin | implement-go | required | 2026-11-28
+local:go-review | skills/go-review/SKILL.md | builtin | review-go | required | 2026-11-28
+local:babysit | skills/babysit/SKILL.md | builtin | mr | required | 2026-11-28

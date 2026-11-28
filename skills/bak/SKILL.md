@@ -40,7 +40,8 @@ model-invoked disciplines it permits.
   `CLAUDE.md`, `README.md`, `CONTEXT.md`, ADRs, and commands.
 - Preserve unrelated user changes.
 - Run provider detection first: read `~/.config/bak/providers.json` (created by
-  `scripts/detect-providers.sh` in the bad-agent-kit repo; re-stat versions).
+  `scripts/detect-providers.sh` in the bad-agent-kit repo; re-stat versions
+  where a provider records one — absent means repo-side pin is the only truth).
   A provider is live only when pinned AND on-disk (two-step proof, see
   [contracts.md](references/contracts.md)).
 - Evaluate the go.mod fence BEFORE any route: go.mod present ⇒ go-plan/go-tdd/
@@ -65,13 +66,12 @@ expensive and inferential:
 3. Diff/spec review, security and maintainability review, then human review for
    judgment or irreversible decisions.
 
-For material code changes in a child repo under `$HOME/code`, use
-`$HOME/code/.codex/hooks/prehook.sh <repo-root>` as an orientation
-sensor unless the repo provides a more precise equivalent. After the change,
-use `$HOME/code/.codex/hooks/posthook.sh <repo-root>` as a baseline,
-then add the repo-specific checks the task requires. Run
-`prepush.sh <repo-root>` only immediately before a user-authorized push. These
-scripts are sensors, not substitutes for repository instructions or judgment.
+For material code changes in a child repo under `$HOME/code`, the repo's
+own lint, typecheck, and test commands are the baseline sensor — run them
+before and after the change unless the repo documents a more precise
+equivalent. Run the repo's full local gate immediately before a
+user-authorized push. These checks are sensors, not substitutes for repository
+instructions or judgment.
 
 ## Route current documentation
 
@@ -87,8 +87,8 @@ pushing, merging, or changing remote state.
 
 ## Learn without bloating the harness
 
-- Capture task facts in the repository that owns them. Use the canonical knowledge vault through
-  `$obsidian-vault` for cross-workspace research,
+- Capture task facts in the repository that owns them. Use the workspace
+  knowledge vault, when one is configured, for cross-workspace research,
   planning, documentation, learning-loop updates, routing lessons, and plugin
   candidates.
 - Search before creating; update the narrowest existing note; never store

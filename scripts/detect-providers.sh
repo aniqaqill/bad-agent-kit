@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # BAK provider detection — two-step proof: pinned (providers.toml) AND
 # resolved on disk. Writes ~/.config/bak/providers.json (advisory only:
-# detected-at + version + canonical path; never cached as truth across
-# sessions — re-verified on any routed-skill resolve failure).
+# detected-at + version + status + canonical path; never cached as truth
+# across sessions — re-verified on any routed-skill resolve failure).
 #
-# Precedence per provider: explicit pin -> highest-version plugin install
-# -> skills-dir copy. Report ONE canonical path; record shadow copies.
+# Precedence per provider: explicit pin -> plugin-channel install -> manual
+# clone. Report ONE canonical path; record shadow copies. `version` is
+# captured from plugin.json when the provider ships one (pstack); null means
+# the providers.toml pin is the only version truth (skills.sh installs carry
+# no ref metadata).
 set -euo pipefail
 
 BAK_DIR="$HOME/.config/bak"
@@ -46,19 +49,36 @@ detect_pstack() {
     echo "$best"
     return 0
   fi
-  # manual clone fallback (classified, never canonical)
+  # manual clone fallback (classified, never canonical). Prefer a plugin-root
+  # clone (carries plugin.json + version) over a bare skills-dir copy.
+  for d in "$HOME"/.agents/skills/pstack "$HOME"/.claude/skills/pstack "$HOME"/.cursor/skills/pstack; do
+    [ -f "$d/plugin.json" ] || [ -f "$d/.cursor-plugin/plugin.json" ] && { echo "manual-clone:$d"; return 0; }
+  done
   for d in "$HOME"/.agents/skills/poteto-mode "$HOME"/.claude/skills/poteto-mode "$HOME"/.cursor/skills/poteto-mode; do
     [ -d "$d" ] && { echo "manual-clone:$d"; return 0; }
   done
   return 1
 }
 
-# --- main ---
+# --- main -----------------------------------------------------------------
 
-results=""
+results=()
+
+# version_from <path> — read "version" out of a plugin.json near the
+# canonical path; prints null when the provider ships no version metadata.
+version_from() {
+  local v=""
+  for vf in "$1/plugin.json" "$1/.cursor-plugin/plugin.json" "$1/.claude-plugin/plugin.json"; do
+    if [ -f "$vf" ]; then
+      v=$(grep -o '"version"[[:space:]]*:[[:space:]]*"[^"]*"' "$vf" | head -1 | sed 's/.*"\([0-9][^"]*\)"/\1/')
+      break
+    fi
+  done
+  echo "${v:-null}"
+}
+
 check_provider() {
-  local id="$1" fn="$2"
-  local out
+  local id="$1" fn="$2" out version
   if out="$("$fn" 2>/dev/null)"; then
     local status="present" path="$out"
     [ -z "$path" ] && path="$HOME/.agents/skills"
@@ -66,9 +86,14 @@ check_provider() {
       shadow*) status="shadow-copy"; path="plugin cache" ;;
       manual-clone:*) status="manual-clone"; path="${out#manual-clone:}" ;;
     esac
-    results="$results{\"id\":\"$id\",\"status\":\"$status\",\"canonical_path\":\"$path\",\"detected_at\":\"$NOW\"},"
+    version="$(version_from "$path")"
+    results+=("$(python3 -c 'import json,sys
+print(json.dumps({"id":sys.argv[1],"status":sys.argv[2],"canonical_path":sys.argv[3],"version":None if sys.argv[4]=="null" else sys.argv[4],"detected_at":sys.argv[5]}))' \
+      "$id" "$status" "$path" "$version" "$NOW")")
   else
-    results="$results{\"id\":\"$id\",\"status\":\"absent\",\"canonical_path\":null,\"detected_at\":\"$NOW\"},"
+    results+=("$(python3 -c 'import json,sys
+print(json.dumps({"id":sys.argv[1],"status":"absent","canonical_path":None,"version":None,"detected_at":sys.argv[2]}))' \
+      "$id" "$NOW")")
   fi
 }
 
@@ -81,9 +106,8 @@ while IFS= read -r line; do
   esac
 done < <(grep -vE '^\s*(#|$)' "$PROVIDERS_TOML")
 
-printf '{"providers":[%s]}\n' "${results%,}" | python3 -m json.tool > "$OUT" 2>/dev/null || {
-  printf '{"providers":[%s]}\n' "${results%,}" > "$OUT"
-}
+printf '%s\n' "${results[@]}" | python3 -c 'import json,sys
+print(json.dumps({"providers":[json.loads(l) for l in sys.stdin if l.strip()]}, indent=2))' > "$OUT"
 
 echo "Provider detection complete -> $OUT"
 cat "$OUT"

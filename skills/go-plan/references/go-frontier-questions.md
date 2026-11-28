@@ -23,8 +23,8 @@ violations.
 **Recommended (Go wiki MutexOrChannel + 100 Go Mistakes #57):** parallel
 goroutines mutating shared data → mutex; concurrent goroutines coordinating or
 transferring ownership → channel. First ask: can we eliminate the shared write
-target entirely (pstack: separate-before-serializing-shared-state)? "We need a
-lock" is a smell to justify, not a default answer.
+target entirely — separate before serializing? "We need a lock" is a smell to
+justify, not a default answer.
 
 - Ownership transfer → channel
 - Caches/guarded state → mutex (non-pointer, non-embedded field)

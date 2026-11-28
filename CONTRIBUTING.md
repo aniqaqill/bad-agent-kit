@@ -35,7 +35,9 @@
    to the manifest.
 3. Add `./skills/<name>` to `package.json` `pi.skills` and a `docs/catalog.md`
    row.
-4. Ship it to the local machine with `bak-sync`.
+4. Ship it to the local machine: `cp -r skills/<name> ~/.agents/skills/<name>`
+   (the repo is the source of truth — installed copies are re-synced, never
+   edited in place).
 
 ## Adding a playbook
 

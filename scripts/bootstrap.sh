@@ -11,7 +11,9 @@ PROVIDERS=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --providers) PROVIDERS="${2:-}"; shift 2 ;;
+    --providers)
+      if [ $# -ge 2 ]; then PROVIDERS="$2"; shift 2
+      else echo "error: --providers needs a value (mattpocock,pstack)" >&2; exit 1; fi ;;
     *) AGENT="$1"; shift ;;
   esac
 done

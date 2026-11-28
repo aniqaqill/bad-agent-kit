@@ -7,8 +7,7 @@ go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 go install golang.org/x/vuln/cmd/govulncheck@latest
 go install honnef.co/go/tools/cmd/staticcheck@latest
 go install golang.org/x/perf/cmd/benchstat@latest
-go install go.uber.org/goleak/cmd/goleak@latest  # or use as a test dependency
-go get go.uber.org/goleak                          # test dependency form (preferred)
+go get go.uber.org/goleak                          # test dependency only (no cmd binary)
 ```
 
 Verify: `golangci-lint version`, `govulncheck -version`.

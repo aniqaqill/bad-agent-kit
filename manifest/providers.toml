@@ -1,9 +1,15 @@
 # BAK providers — one line per provider. Edit the pin, never the router.
 #   id             repo                              ref       channel    optional  roles                                    checked
 # Roles: intake,spec,tickets,implement,review,mr,handoff,plan,docs,diagnose,setup
+# Builtin-only roles: route,plan-go,implement-go,review-go,mr
 # The generated per-machine runtime state lives at ~/.config/bak/providers.json
 # (detected-at + version + status) — advisory only, never committed, never truth.
+# Providers that record no on-disk version (skills.sh installs carry no ref
+# metadata) make the pin here the only version truth.
 
-mattpocock      github:mattpocock/skills              4ae2317   skills.sh  true      intake,spec,tickets,implement,review,handoff,plan,docs,diagnose   2026-11-09
-pstack          github:cursor/plugins                 0.15.48   plugin     true      plan,implement,review,docs                                       2026-11-28
+# mattpocock ref is repo-side truth; on-disk detection is presence-only.
+mattpocock      github:mattpocock/skills              4ae2317   skills.sh  true      intake,spec,tickets,implement,review,handoff,plan,docs,diagnose,setup   2026-11-09
+# 9e278fe is the cursor/plugins commit that introduced pstack 0.15.48
+# (2026-11-24); the version string is metadata, the SHA is the pin.
+pstack          github:cursor/plugins                 9e278fe   plugin     true      plan,implement,review,docs,setup                                       2026-11-28
 builtin         local:skills                          —         builtin    false     route,plan-go,implement-go,review-go,mr                            —

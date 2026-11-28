@@ -27,6 +27,8 @@ sys.exit(0 if p and p[0]['status']=='present' else 1)
 "; then
       echo "  updating $id ..."
       npx skills@latest update -g -y --source "$id" 2>/dev/null || npx skills@latest add "$id" -g -y
+      echo "  NOTE: npx installs upstream HEAD, which can drift off the pinned ref."
+      echo "  If content changed, re-pin manifest/providers.toml and refresh checked dates."
     else
       echo "  skipped $id (not detected present)"
     fi

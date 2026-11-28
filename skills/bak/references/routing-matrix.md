@@ -33,10 +33,10 @@ never load-bearing.
 
 | Intent | Primary route | Supporting route or constraint |
 |---|---|---|
-| Configure a repo for the mattpocock suite | `$setup-matt-pocock-skills` | Only when the suite is detected present |
-| Stress-test a general plan | `mp:grilling` or `$grill-me` | builtin fallback: inline frontier interview |
-| Stress-test a plan while building domain docs | `$grill-with-docs` | May use `$domain-modeling` |
-| Research primary sources | `mp:research` | builtin: web tools + `$research` |
+| Configure a repo for the mattpocock suite | `mp:setup-matt-pocock-skills` | Only when the suite is detected present |
+| Stress-test a general plan | `mp:grilling` or `mp:grill-me` | builtin fallback: inline frontier interview |
+| Stress-test a plan while building domain docs | `mp:grill-with-docs` | May use `mp:domain-modeling` |
+| Research primary sources | `mp:research` | builtin: web tools + workspace `$research` skill when present |
 | Diagnose broken/failing/slow behavior | `mp:diagnosing-bugs` | builtin: diagnosis loop (playbooks/diagnosis.md) |
 | Prototype a design question | `mp:prototype` | builtin: throwaway probe |
 | Establish terminology / record decisions | `mp:domain-modeling` | builtin: GLOSSARY/ADR updates |

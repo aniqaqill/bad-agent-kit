@@ -3,6 +3,58 @@
 All notable changes to bad-agent-kit are documented here, in Pi changelog
 format (version headings match `package.json`).
 
+## [Unreleased]
+
+### Fixed
+
+- Removed dead orientation-sensor instructions pointing at the retired
+  `~/code/.codex/hooks/` scripts from `bak` SKILL.md and the feature-work
+  playbook — the repo's own lint/typecheck/test commands are now the stated
+  baseline sensor
+- pstack pin is now a verifiable git ref (cursor/plugins `9e278fe`, the commit
+  that introduced pstack 0.15.48) instead of a floating version string;
+  `check-upstream-paths.sh` verifies paths AT the pinned ref instead of HEAD
+- Removed the nonexistent `go.uber.org/goleak/cmd/goleak` install target
+  (goleak is a test dependency only)
+- `.claude-plugin/plugin.json` version realigned with package.json (0.3.0)
+- `detect-providers.sh`: manual-clone detection now prefers the plugin root
+  (where `plugin.json` carries the version), records a `version` field as
+  documented, and emits guaranteed-valid JSON via python3
+
+### Changed
+
+- CI action pins bumped to Node-24 majors (`actions/checkout@v7`,
+  `actions/setup-node@v7`, node-version 24); README regained a CI badge and
+  gained a Feedback section; emoji dropped from README, GLOSSARY, CHANGELOG
+- README install block compressed to a loop; pstack clone URL corrected to a
+  full repository spec; `adapters/pstack.md` link made clickable
+- `providers.toml`: `setup` role added to both provider role lists (both
+  providers declare setup skills in the manifest); builtin role vocabulary
+  documented; all manifest `checked` dates refreshed to the 2026-11-28 audit
+- `package.json` `files` now ships `CHANGELOG.md` and `.claude-plugin/` in the
+  npm tarball
+- `scrub.sh` patterns broadened (any `/home/<user>` literal, `aniqaqil06`,
+  `@gmail`) and no longer self-embeds a personal path
+- `CONTRIBUTING.md` no longer references the removed `bak-sync` loader;
+  actual copy command documented
+- `update.sh` now warns when `npx skills update` may drift an install off
+  the pinned ref
+- `bootstrap.sh` fails with a clear error when `--providers` is passed
+  without a value
+
+### Removed
+
+- Codex-era placeholders from `bak` references: `$obsidian-vault`,
+  unconditional `$openai-docs`, sandbox phrasing, `npx ctx7@latest` (now the
+  installed `ctx7` CLI)
+- `pstack:` / `mp:` / `(pstack)` attribution prefixes from the self-contained
+  Go skills; duplicated rule blocks in go-plan/go-tdd/go-review now point at
+  GO_RULES.md as the single source
+- `babysit` `drive` mode ambiguity — the mode definition now states merging
+  still requires explicit authority; `go-review` no longer claims
+  self-containment while leaning on the router-owned review pipeline
+
+
 ## [0.3.0] - 2026-11-10
 
 ### Changed
@@ -74,7 +126,7 @@ format (version headings match `package.json`).
 ### Changed
 
 - Single public identity: BAK now expands to **Bad-Agent Kit** (native
-  acronym); Batman remains theming only (🦇, tagline), never the name.
+  acronym); Batman remains theming only (tagline), never the name.
 
 ## [0.1.0] - 2026-11-09
 
